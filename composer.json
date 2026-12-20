@@ -1,0 +1,66 @@
+{
+    "name": "paymos/flight-paymos",
+    "type": "library",
+    "description": "FlightPHP v3 plugin for Paymos Merchant API v1 payments, payouts, and fail-closed HMAC-SHA256 webhook middleware",
+    "keywords": [
+        "flight",
+        "flightphp",
+        "paymos",
+        "payments",
+        "stablecoin",
+        "usdt",
+        "usdc",
+        "webhooks",
+        "middleware",
+        "hmac"
+    ],
+    "homepage": "https://paymos.io/docs/overview",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Paymos Labs",
+            "email": "support@paymos.io",
+            "homepage": "https://paymos.io/"
+        }
+    ],
+    "support": {
+        "email": "support@paymos.io",
+        "docs": "https://paymos.io/docs/overview",
+        "issues": "https://github.com/Paymos-labs/flight-paymos/issues",
+        "source": "https://github.com/Paymos-labs/flight-paymos"
+    },
+    "require": {
+        "php": "^8.2",
+        "flightphp/core": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "suggest": {
+        "ext-curl": "Required for default cURL HTTP transport"
+    },
+    "autoload": {
+        "psr-4": {
+            "Paymos\\Flight\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paymos\\Flight\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
