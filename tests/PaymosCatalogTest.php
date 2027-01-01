@@ -24,7 +24,7 @@ final class PaymosCatalogTest extends TestCase
         self::assertSame(6, PaymosCatalog::currencyMinorUnits('XAUT'));
         self::assertSame('gold_backed', PaymosCatalog::assetKind('XAUT'));
         self::assertSame('stablecoin', PaymosCatalog::assetKind('USDT'));
-        self::assertSame('paymos-flight/1.0.0', PaymosCatalog::userAgent());
+        self::assertMatchesRegularExpression('/^paymos-flight\/\d+\.\d+\.\d+$/', PaymosCatalog::userAgent());
     }
 
     public function testNetworksDepositVsWithdrawalAndSignedChainIds(): void

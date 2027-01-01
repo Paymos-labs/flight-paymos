@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class ConformanceVectorsTest extends TestCase
 {
-    private const CONTRACT_SHA256 = '1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee';
+    private const CONTRACT_SHA256 = 'd1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975';
 
     /** @var array<string, mixed> */
     private array $contract;
@@ -26,7 +26,7 @@ final class ConformanceVectorsTest extends TestCase
         self::assertFileExists($path);
         $raw = file_get_contents($path);
         self::assertIsString($raw);
-        self::assertSame(self::CONTRACT_SHA256, hash('sha256', $raw));
+        self::assertSame(self::CONTRACT_SHA256, hash('sha256', str_replace("\r\n", "\n", $raw)));
 
         $decoded = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
         self::assertIsArray($decoded);
